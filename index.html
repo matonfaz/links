@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manuel Faz — Enlaces</title>
+  <meta name="description" content="Enlaces a los proyectos, grupos, páginas, libro y Substack de Manuel Faz.">
+  <style>
+    :root {
+      --bg-base: #f2efe9;
+      --surface-card: #fdfcfa;
+      --surface-note: #f5f3ee;
+      --surface-media: #ebe7df;
+      --ink-primary: #1c1b19;
+      --ink-secondary: #3e3b37;
+      --ink-muted: #6c6861;
+      --border-subtle: rgba(28, 27, 25, 0.09);
+      --border-hover: rgba(28, 27, 25, 0.22);
+      --shadow-rest: 0 1px 2px rgba(28, 27, 25, 0.04), 0 6px 18px rgba(28, 27, 25, 0.04);
+      --shadow-hover: 0 4px 10px rgba(28, 27, 25, 0.06), 0 14px 30px rgba(28, 27, 25, 0.09);
+      --radius-card: 14px;
+      --radius-note: 9px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 85% 60% at 12% 8%, rgba(255, 255, 255, 0.65) 0%, transparent 62%),
+        radial-gradient(ellipse 70% 55% at 88% 16%, rgba(214, 207, 196, 0.42) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 65% at 50% 94%, rgba(223, 217, 206, 0.45) 0%, transparent 68%),
+        radial-gradient(circle at 24% 62%, rgba(250, 248, 244, 0.45) 0%, transparent 45%);
+      background-attachment: fixed;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    /* Textura orgánica neutra tipo papel sin teñir la vista */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px 180px;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3vw, 2rem) clamp(2.5rem, 6vw, 4rem);
+    }
+
+    .site-header {
+      max-width: 38rem;
+      margin: 0 auto clamp(1.75rem, 4vw, 2.75rem);
+      text-align: center;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--ink-primary);
+    }
+
+    .site-lead {
+      margin: 0.55rem 0 0;
+      font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+      color: var(--ink-muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 560px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.35rem;
+      }
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-rest);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: var(--surface-media);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.55), transparent 65%),
+        var(--surface-media);
+      user-select: none;
+    }
+
+    .card-fallback::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(28, 27, 25, 0.09);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .card-monogram {
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .card-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .card-img.is-loaded {
+      opacity: 1;
+    }
+
+    .card-img.is-missing {
+      display: none;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.7rem;
+      padding: 1rem 1.05rem 1.1rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      line-height: 1.28;
+      color: var(--ink-primary);
+    }
+
+    .card-note {
+      margin: 0;
+      flex: 1;
+      padding: 0.65rem 0.75rem;
+      background: var(--surface-note);
+      border: 1px solid rgba(28, 27, 25, 0.07);
+      border-radius: var(--radius-note);
+      font-size: 0.875rem;
+      line-height: 1.46;
+      color: var(--ink-secondary);
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.2rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+
+    .card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .card-link:focus-visible {
+      outline: none;
+    }
+
+    .card:has(.card-link:focus-visible) {
+      outline: 2px solid var(--ink-primary);
+      outline-offset: 3px;
+    }
+
+    .arrow {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+
+    .card:hover .arrow,
+    .card:focus-within .arrow,
+    .substack-link:hover .arrow,
+    .substack-link:focus-visible .arrow {
+      transform: translate(2px, -2px);
+    }
+
+    .substack-section {
+      margin-top: clamp(1.75rem, 4vw, 2.5rem);
+    }
+
+    .substack-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      padding: 1.25rem 1.4rem;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-rest);
+    }
+
+    .substack-copy {
+      max-width: 36rem;
+    }
+
+    .substack-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .substack-text {
+      margin: 0.25rem 0 0;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .substack-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 10px;
+      background: var(--ink-primary);
+      color: #fdfcfa;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .substack-link:hover {
+      background: #33312d;
+      transform: translateY(-1px);
+    }
+
+    .substack-link:focus-visible {
+      outline: 2px solid var(--ink-primary);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card,
+      .card-img,
+      .arrow,
+      .substack-link {
+        transition: none;
+      }
+
+      .card:hover,
+      .card:focus-within,
+      .substack-link:hover {
+        transform: none;
+      }
+    }
+  </style>
+  <noscript>
+    <style>
+      .card-img {
+        opacity: 1;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <h1 class="site-title">Manuel Faz</h1>
+      <p class="site-lead">Todos mis proyectos y páginas en un solo lugar.</p>
+    </header>
+
+    <section class="cards-grid" aria-label="Proyectos y enlaces">
+      <article class="card">
+        <div class="card-media">
+          <div class="card-fallback" aria-hidden="true">
+            <span class="card-monogram">AA</span>
+          </div>
+          <img
+            class="card-img"
+            src="./assets/anuncios-antiguos.jpg"
+            alt="Logotipo de Anuncios antiguos de México"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Anuncios antiguos de México</h2>
+          <p class="card-note">Anuncios viejos y publicidad impresa de México que muestran cómo se vendía de todo en otras épocas.</p>
+          <a
+            id="link-anuncios-antiguos"
+            class="card-link"
+            href="https://www.facebook.com/share/g/1Fxp3TP7oB/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Abrir enlace</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <div class="card-fallback" aria-hidden="true">
+            <span class="card-monogram">MR</span>
+          </div>
+          <img
+            class="card-img"
+            src="./assets/maton-recors.jpg"
+            alt="Logotipo de Matón Recors"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Matón Recors</h2>
+          <p class="card-note">Venta de discos en formato físico y recomendaciones del catálogo que voy armando.</p>
+          <a
+            id="link-maton-recors"
+            class="card-link"
+            href="https://www.facebook.com/share/1bq2yqzhdo/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Abrir enlace</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <div class="card-fallback" aria-hidden="true">
+            <span class="card-monogram">RG</span>
+          </div>
+          <img
+            class="card-img"
+            src="./assets/retro-graphics.jpg"
+            alt="Logotipo de Retro Graphics"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Retro Graphics</h2>
+          <p class="card-note">Diseño gráfico antiguo e ilustraciones de archivo sacadas de empaques y publicaciones viejas.</p>
+          <a
+            id="link-retro-graphics"
+            class="card-link"
+            href="https://www.facebook.com/share/1CwMSx1GzR/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Abrir enlace</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <div class="card-fallback" aria-hidden="true">
+            <span class="card-monogram">DM</span>
+          </div>
+          <img
+            class="card-img"
+            src="./assets/datos-matones.jpg"
+            alt="Logotipo de Datos Matones"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Datos Matones</h2>
+          <p class="card-note">Datos curiosos e historias raras contadas al grano y sin rodeos.</p>
+          <a
+            id="link-datos-matones"
+            class="card-link"
+            href="https://www.facebook.com/share/1J6Vhtva6B/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Abrir enlace</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <div class="card-fallback" aria-hidden="true">
+            <span class="card-monogram">ER</span>
+          </div>
+          <img
+            class="card-img"
+            src="./assets/el-rio-que-enloquecio.jpg"
+            alt="Portada de El río que enloqueció"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">El río que enloqueció</h2>
+          <p class="card-note">La página de mi libro sobre la inundación de Piedras Negras de 1954 y los relatos de quienes la vivieron.</p>
+          <a
+            id="link-el-rio-que-enloquecio"
+            class="card-link"
+            href="https://share.google/nEg1ALKgMm69nk5V0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Abrir enlace</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <div class="card-fallback" aria-hidden="true">
+            <span class="card-monogram">BACC I</span>
+          </div>
+          <img
+            class="card-img"
+            src="./assets/bacc-1.jpg"
+            alt="Logotipo de Bad Album Cover Collective I"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Bad Album Cover Collective I</h2>
+          <p class="card-note">Grupo para compartir y comentar las portadas de discos más raras y mal hechas que existen.</p>
+          <a
+            id="link-bacc-1"
+            class="card-link"
+            href="https://www.facebook.com/groups/badalbumcover2"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Abrir enlace</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <div class="card-fallback" aria-hidden="true">
+            <span class="card-monogram">BACC II</span>
+          </div>
+          <img
+            class="card-img"
+            src="./assets/bacc-2.jpg"
+            alt="Logotipo de Bad Album Cover Collective II"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Bad Album Cover Collective II</h2>
+          <p class="card-note">Grupo para compartir y comentar las portadas de discos más raras y mal hechas que existen.</p>
+          <a
+            id="link-bacc-2"
+            class="card-link"
+            href="https://www.facebook.com/groups/badalbumcovercollective/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Abrir enlace</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <div class="card-fallback" aria-hidden="true">
+            <span class="card-monogram">BACC III</span>
+          </div>
+          <img
+            class="card-img"
+            src="./assets/bacc-3.jpg"
+            alt="Logotipo de Bad Album Cover Collective III"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Bad Album Cover Collective III</h2>
+          <p class="card-note">Grupo para compartir y comentar las portadas de discos más raras y mal hechas que existen.</p>
+          <a
+            id="link-bacc-3"
+            class="card-link"
+            href="https://www.facebook.com/groups/badalbumcovercollective3/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Abrir enlace</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <aside class="substack-section" aria-label="Substack">
+      <div class="substack-card">
+        <div class="substack-copy">
+          <h2 class="substack-title">Substack</h2>
+          <p class="substack-text">También publico textos más largos y notas completas en mi boletín.</p>
+        </div>
+        <a
+          id="link-substack"
+          class="substack-link"
+          href="https://manuelfaznandin.substack.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Leer en Substack</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      var images = document.querySelectorAll('.card-img');
+      for (var i = 0; i < images.length; i++) {
+        (function (img) {
+          function handleLoad() {
+            if (img.naturalWidth > 0) {
+              img.classList.add('is-loaded');
+              img.classList.remove('is-missing');
+            } else {
+              handleError();
+            }
+          }
+
+          function handleError() {
+            img.classList.add('is-missing');
+            img.classList.remove('is-loaded');
+          }
+
+          img.addEventListener('load', handleLoad);
+          img.addEventListener('error', handleError);
+
+          if (img.complete) {
+            if (img.naturalWidth > 0) {
+              handleLoad();
+            } else {
+              handleError();
+            }
+          }
+        })(images[i]);
+      }
+    })();
+  </script>
+</body>
+</html>
